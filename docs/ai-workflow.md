@@ -35,7 +35,7 @@ Game Dev Studio 不写 Cocos 脚本，不改场景，不改协议。实现仍按
 |-|-|
 | TypeScript | `npm run typecheck` |
 | `core/` 规则 | `npm run test`，新规则要有新测试 |
-| 资源或分包 | `bash .cursor/skills/game-build/check-size.sh` |
+| 资源或分包 | `bash .agents/skills/game-build/check-size.sh` |
 | 场景、预制体、看得见的表现 | `game-mcp`：编辑器开着本工程，打开对应场景，检查节点和预制体引用，截图或在预览里走一遍 |
 
 类型检查通过，不能代替编辑器里的那一步。

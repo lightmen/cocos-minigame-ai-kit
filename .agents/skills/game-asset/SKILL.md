@@ -59,4 +59,4 @@ assetManager.getBundle('battle')?.releaseAll();
 | 新建一个 Asset Bundle，或改变已有资源的 bundle 归属 | Standard |
 | 重新划分分包策略、引擎分离、开放数据域 | Heavy |
 
-动过资源就跑 `bash .cursor/skills/game-build/check-size.sh`。改了场景或预制体再走 `game-mcp`。
+动过资源就跑 `bash .agents/skills/game-build/check-size.sh`。改了场景或预制体再走 `game-mcp`。

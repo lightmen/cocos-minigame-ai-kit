@@ -8,18 +8,15 @@
 /path/to/cocos-minigame-ai-kit/adopt.sh .
 ```
 
+默认安装 AGENTS.md、.agents/skills 和通用规则。使用 Cursor 时可追加 --cursor 安装规则入口和技能链接。其他 agent 可直接读取 AGENTS.md 及其链接。
+
 已存在的同名文件会跳过。覆盖用 `--force`。工程还没有 ESLint 时，加上 `--eslint`，会放入把宪法翻译成报错的 `eslint.config.mjs`。
 
 ## 叠进去之后
 
-1. 填 `.cursor/skills/game-build/local.env`（从 `local.env.example` 复制）。机器路径和 AppID 不进版本库。
-2. 在工程 `.gitignore` 追加：
-
-   ```
-   .cursor/skills/game-build/local.env
-   ```
-
-3. 用 Cocos Creator 打开工程，菜单 **Funplay > MCP Settings > Install for All Projects** 装一次编辑器 MCP，再在 **Funplay > MCP Server** 里给 Cursor 做一键配置。端口以面板显示的为准。
+1. 填 `.agents/skills/game-build/local.env`（从 `local.env.example` 复制）。机器路径和 AppID 不进版本库。
+2. 安装脚本会将本机配置文件 `local.env` 加入目标工程的忽略规则。
+3. 用 Cocos Creator 打开工程，菜单 **Funplay > MCP Settings > Install for All Projects** 装一次编辑器 MCP，再在 **Funplay > MCP Server** 里获取端点，按所用 agent 的 MCP 配置方式连接。端口以面板显示的为准。
 4. 第一次做新玩法之前，在工程根目录执行 `npx bmad-method install`，只选 **Game Dev Studio**。
 
 ## 三条怎么配合

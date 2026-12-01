@@ -13,20 +13,9 @@ description: 用 Cocos Creator 里的 Funplay MCP 检查场景、预制体和玩
 
 1. 用 Cocos Creator 3.8 打开本工程。
 2. 菜单 **Funplay > MCP Settings**，点 **Install for All Projects**。同一台机器、同一个 Creator 版本装一次即可。
-3. 打开 **Funplay > MCP Server**，对 Cursor 做一键配置。端口以面板上的地址为准，新工程通常落在 `20000–29999`，不要写死 `8765`。
+3. 打开 **Funplay > MCP Server**，将面板显示的地址注册到当前 agent 的 MCP 客户端。配置格式由客户端决定。
 4. 连通性：调用 `get_project_info`，返回的工程路径必须是当前仓库。不是就停下，不要改另一个工程。
 
-一键配置失败时，按面板上的 URL 写入 Cursor 的 MCP 配置：
-
-```json
-{
-  "mcpServers": {
-    "funplay_cocos": {
-      "url": "http://127.0.0.1:<面板上的端口>/"
-    }
-  }
-}
-```
 
 ## 什么时候必须跑
 

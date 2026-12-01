@@ -45,7 +45,7 @@ npm run verify
 涉及资源或包体，再跑：
 
 ```bash
-bash .cursor/skills/game-build/check-size.sh
+bash .agents/skills/game-build/check-size.sh
 ```
 
 改了场景、预制体，或玩家看得见的表现：编辑器要开着，走 `game-mcp`。只跑类型检查不算验证。
@@ -54,12 +54,12 @@ bash .cursor/skills/game-build/check-size.sh
 
 | 入口 | 干什么 |
 |-|-|
-| `.cursor/skills/game-route` | 开工选轨 |
-| `.cursor/skills/game-gdd` | 新玩法：用 Game Dev Studio 写 GDD，人确认后才进 spec |
-| `.cursor/skills/game-verify` | 类型检查、core 单测、Lint |
-| `.cursor/skills/game-mcp` | 在打开的 Creator 里检查场景和预制体 |
-| `.cursor/skills/game-build` | 构建微信小游戏包 + 包体红线 |
-| `.cursor/skills/game-asset` | 资源放哪、进不进主包 |
+| `.agents/skills/game-route` | 开工选轨 |
+| `.agents/skills/game-gdd` | 新玩法：用 Game Dev Studio 写 GDD，人确认后才进 spec |
+| `.agents/skills/game-verify` | 类型检查、core 单测、Lint |
+| `.agents/skills/game-mcp` | 在打开的 Creator 里检查场景和预制体 |
+| `.agents/skills/game-build` | 构建微信小游戏包 + 包体红线 |
+| `.agents/skills/game-asset` | 资源放哪、进不进主包 |
 | `.specify/memory/constitution.md` | 硬禁止，Review 对照表 |
 | `.specify/templates/` | spec / plan / tasks / adr |
 | `docs/ai-workflow.md` | 这套流程为什么这样分 |
@@ -98,6 +98,14 @@ tests/core/         只测 core/
 
 - Cocos Creator **3.8**
 - 主包 4MB，分包合计 30MB
-- 机器路径、AppID 放在 `.cursor/skills/game-build/local.env`（不进版本库）
+- 机器路径、AppID 放在 `.agents/skills/game-build/local.env`（不进版本库）
 
 引擎模块裁剪、分包结构调整属于 Heavy，先选轨再动。
+
+## 跨工具使用
+
+从本文件开始，按任务打开 `.agents/skills/<技能名>/SKILL.md`。不支持自动发现技能的 agent 可以直接读取这些 Markdown 文件、执行相同的命令。
+
+- 所有任务：[选轨与收尾](docs/agent-rules/00-route.md)
+- 修改 assets/scripts 下的 TypeScript：[Cocos 编码规则](docs/agent-rules/10-cocos-ts.md)
+- 修改 core 层：[纯逻辑约定](docs/agent-rules/20-core-layer.md)

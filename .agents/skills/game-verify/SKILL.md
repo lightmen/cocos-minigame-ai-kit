@@ -60,7 +60,7 @@ Cocos 的根 `tsconfig.json` 继承 `./temp/tsconfig.cocos.json`，而 `temp/` �
 涉及资源或分包，追加：
 
 ```bash
-bash .cursor/skills/game-build/check-size.sh
+bash .agents/skills/game-build/check-size.sh
 ```
 
 ## 类型检查跑不过怎么办

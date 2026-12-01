@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 微信小游戏包体红线检查：主包 4MB、全部分包合计 30MB。
-# 用法：bash .cursor/skills/game-build/check-size.sh [构建产物目录]
+# 用法：bash .agents/skills/game-build/check-size.sh [构建产物目录]
 
 set -euo pipefail
 
@@ -63,7 +63,7 @@ fi
 
 if (( FAILED )); then
   echo
-  echo "处理顺序见 .cursor/skills/game-build/SKILL.md：挪出 resources → 压缩贴图 → 裁剪引擎模块 → 引擎分包 → 远程资源。"
+  echo "处理顺序见 .agents/skills/game-build/SKILL.md：挪出 resources → 压缩贴图 → 裁剪引擎模块 → 引擎分包 → 远程资源。"
   echo "注意：改分包划分或引擎裁剪属于 Heavy 轨道，先跑 game-route 选轨。"
 fi
 

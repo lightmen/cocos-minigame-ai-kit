@@ -10,7 +10,7 @@ description: 命令行构建微信小游戏包，并做主包 4MB / 分包 30MB 
 ## 前置
 
 ```bash
-cd .cursor/skills/game-build && cp local.env.example local.env
+cd .agents/skills/game-build && cp local.env.example local.env
 ```
 
 `local.env` 不进版本库。填本机的 Creator 可执行文件、微信 AppID、开发者工具路径。
@@ -20,7 +20,7 @@ cd .cursor/skills/game-build && cp local.env.example local.env
 先在编辑器的构建发布面板配好选项，导出构建配置 JSON。之后：
 
 ```bash
-source .cursor/skills/game-build/local.env
+source .agents/skills/game-build/local.env
 
 "$COCOS_CREATOR" --project "$PWD" \
   --build "configPath=./build-config/wechatgame.json"
@@ -38,7 +38,7 @@ source .cursor/skills/game-build/local.env
 ## 包体检查
 
 ```bash
-bash .cursor/skills/game-build/check-size.sh
+bash .agents/skills/game-build/check-size.sh
 ```
 
 脚本会分别统计主包和各分包，超线直接非零退出。
